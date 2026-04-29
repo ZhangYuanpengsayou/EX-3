@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hayao Miyazaki Profile</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      .bottom-accordion {
+        margin-top: 40px;
+        bottom: 40px;
+        left: 0;
+        width: 100%;
+        background: #f8f9fa;
+        padding: 15px 0;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        z-index: 999;
+      }
+      .image-accordion {
+        display: flex;
+        height: 300px;
+        gap: 2px;
+        overflow: hidden;
+        width: 95%;
+        margin: 0 auto;
+      }
+      .accordion-item {
+        flex: 1;
+        border-radius: 8px;
+        overflow: hidden;
+        position: relative;
+        transition: flex 0.5s ease;
+        cursor: pointer;
+        height: 100%;
+      }
+
+      .accordion-item.active {
+        flex: 8;
+      }
+      .accordion-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.5s ease;
+      }
+      .character-name {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 8px 0;
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.8;
+      }
+      @media (max-width: 768px) {
+        .image-accordion {
+          height: 200px;
+        }
+        .accordion-item:hover,
+        .accordion-item.active {
+          flex: 5;
+        }
+      }
+
+      .card {
+        border-radius: 40px;
+      }
+
+      .film-card-container {
+        height: 350px !important;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .film-card-img {
+        height: 250px !important;
+        object-fit: cover;
+        width: 100%;
+      }
+
+      .card-body {
+        height: 100px !important;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .gallery-item-container {
+        height: 250px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .gallery-img {
+        height: 200px;
+        object-fit: cover;
+        width: 100%;
+      }
+
+      .profile-title {
+        color: #2e7d32;
+      }
+      .animator-title {
+        color: #1976d2;
+      }
+      .ramen-link {
+        color: #03a9f4;
+      }
+      .main-portrait {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .film-section {
+        background-color: #e3f2fd !important;
+        border-left: 4px solid #1976d2 !important;
+      }
+
+      .film-section .accordion-header {
+        background-color: #e3f2fd !important;
+      }
+
+      .film-section .accordion-button {
+        color: #0d47a1 !important;
+        font-weight: 600 !important;
+      }
+
+      .film-section .accordion-button::after {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='%230d47a1' d='M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z'/%3e%3c/svg%3e") !important;
+      }
+
+      .environment-section {
+        background-color: #e8f5e9 !important;
+        border-left: 4px solid #388e3c !important;
+      }
+
+      .environment-section .accordion-header {
+        background-color: #e8f5e9 !important;
+      }
+
+      .environment-section .accordion-button {
+        color: #1b5e20 !important;
+        font-weight: 600 !important;
+      }
+
+      .environment-section .accordion-button::after {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='%231b5e20' d='M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z'/%3e%3c/svg%3e") !important;
+      }
+
+      .art-section {
+        background-color: #fff8e1 !important;
+        border-left: 4px solid #ff8f00 !important;
+      }
+
+      .art-section .accordion-header {
+        background-color: #fff8e1 !important;
+      }
+
+      .art-section .accordion-button {
+        color: #e65100 !important;
+        font-weight: 600 !important;
+      }
+
+      .art-section .accordion-button::after {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='%23e65100' d='M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z'/%3e%3c/svg%3e") !important;
+      }
+
+      .bottom-accordion .accordion-item {
+        height: 300px !important;
+      }
+      .bottom-accordion .accordion-item img {
+        height: 300px !important;
+      }
+
+      .accordion-button {
+        border-radius: 0 !important;
+        padding: 1.25rem 1.5rem !important;
+        position: relative;
+        transition: all 0.3s ease;
+      }
+
+      .accordion-button:hover {
+        background-color: rgba(0, 0, 0, 0.05) !important;
+      }
+
+      .accordion-button:not(.collapsed) {
+        background-color: rgba(0, 0, 0, 0.08) !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="text-center text-success my-5">Hayao Miyazaki Profile</h1>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <img
+            src="assets\HayaoMiyazaki.png"
+            alt="Hayao Miyazaki Art"
+            class="img-fluid w-100"
+          />
+        </div>
+
+        <div class="col-md-6">
+          <div class="mb-4">
+            <h2 class="text-primary fs-4">Legendary Animator</h2>
+            <p class="text-break">
+              Hayao Miyazaki is a world-renowned Japanese animator, director,
+              producer, screenwriter, and manga artist. He is the co-founder of
+              Studio Ghibli and has created some of the most beloved animated
+              films.
+            </p>
+            <p class="text-center text-primary small">
+              Hayao Miyazaki making ramen
+            </p>
+          </div>
+
+          <div class="mb-4">
+            <video class="img-fluid w-100" autoplay loop muted playsinline>
+              <source src="assets\hayao-miyazaki-ramen.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-6" id="card">
+              <div class="border p-3 rounded-4">
+                <h5 class="text-success fs-6 mb-2">Achievements</h5>
+                <ul class="list-unstyled text-break">
+                  <li class="small">• Spirited Away (Oscar Winner)</li>
+                  <li class="small">• Totoro (Cultural Icon)</li>
+                  <li class="small">• Lifetime Achievement Award</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-6" id="card">
+              <div class="border p-3 rounded-4">
+                <h5 class="text-warning fs-6 mb-2">Awards</h5>
+                <ul class="list-unstyled text-break">
+                  <li class="small">• Academy Award</li>
+                  <li class="small">• Golden Bear</li>
+                  <li class="small">• Honorary Oscar</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <img
+              src="assets\ghibli-char.jpg"
+              alt="Studio Ghibli Characters"
+              class="img-fluid w-100"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion mt-4" id="miyazakiAccordion">
+        <div class="accordion-item film-section">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#filmAnalysis"
+              aria-expanded="true"
+              aria-controls="filmAnalysis"
+            >
+              🎥 Deep Dive into Iconic Films
+            </button>
+          </h2>
+          <div
+            id="filmAnalysis"
+            class="accordion-collapse collapse show"
+            data-bs-parent="#miyazakiAccordion"
+          >
+            <div class="accordion-body">
+              <div class="row row-cols-1 row-cols-md-2 g-4">
+                <div class="col">
+                  <div class="card film-card-container">
+                    <img
+                      src="assets\4.png"
+                      class="film-card-img card-img-top"
+                      alt="Spirited Away"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">
+                        Spirited Away: A Journey of Growth
+                      </h5>
+                      <p class="card-text">
+                        Chihiro's transformation from a timid child to a brave
+                        soul reflects Miyazaki's belief in the resilience of
+                        youth.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card film-card-container">
+                    <img
+                      src="assets\5.png"
+                      class="film-card-img card-img-top"
+                      alt="Howl's Moving Castle"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">
+                        Howl's Moving Castle: Love and Identity
+                      </h5>
+                      <p class="card-text">
+                        Sophie's journey teaches us that true beauty comes from
+                        within and that love transcends appearances.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item environment-section">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button collapsed"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#environment"
+              aria-expanded="false"
+              aria-controls="environment"
+            >
+              🌿 Environmental Themes in Ghibli
+            </button>
+          </h2>
+          <div
+            id="environment"
+            class="accordion-collapse collapse"
+            data-bs-parent="#miyazakiAccordion"
+          >
+            <div class="accordion-body">
+              <p class="lead">
+                Miyazaki's films often carry strong environmental messages,
+                reminding us of our responsibility to nature.
+              </p>
+              <div class="alert alert-info" role="alert">
+                <strong>Key Themes:</strong> Respect for nature, the
+                consequences of human greed, and the hope for coexistence.
+              </div>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                  Princess Mononoke: The struggle between industrialization and
+                  nature
+                </li>
+                <li class="list-group-item">
+                  Nausicaä: A vision of a post-apocalyptic world poisoned by
+                  humanity
+                </li>
+                <li class="list-group-item">
+                  Ponyo: The impact of pollution on marine life
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item art-section">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button collapsed"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#behindScenes"
+              aria-expanded="false"
+              aria-controls="behindScenes"
+            >
+              ✏️ The Art of Studio Ghibli
+            </button>
+          </h2>
+          <div
+            id="behindScenes"
+            class="accordion-collapse collapse"
+            data-bs-parent="#miyazakiAccordion"
+          >
+            <div class="accordion-body">
+              <p class="mb-4">
+                Every frame of a Ghibli film is hand-drawn with meticulous
+                attention to detail.
+              </p>
+              <div class="row g-3">
+                <div class="col-6">
+                  <div class="gallery-item-container">
+                    <img
+                      src="assets\1.jpg"
+                      class="gallery-img img-fluid rounded"
+                      alt="No-Face"
+                    />
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="gallery-item-container">
+                    <img
+                      src="assets\2.jpg"
+                      class="gallery-img img-fluid rounded"
+                      alt="Totoro"
+                    />
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="gallery-item-container">
+                    <img
+                      src="assets\3.png"
+                      class="gallery-img img-fluid rounded"
+                      alt="Ponyo"
+                    />
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="gallery-item-container">
+                    <img
+                      src="assets\hayao-miyazaki.jpg"
+                      class="gallery-img img-fluid rounded"
+                      alt="Miyazaki at work"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="text-center text-success my-5">
+        The characters created by Hayao Miyazaki
+      </h1>
+
+      <div class="bottom-accordion">
+        <div class="image-accordion">
+          <div class="accordion-item">
+            <img src="assets\2.jpg" alt="Totoro" />
+            <div class="character-name">Totoro</div>
+          </div>
+
+          <div class="accordion-item">
+            <img src="assets\4.png" alt="Chihiro" />
+            <div class="character-name">Chihiro</div>
+          </div>
+
+          <div class="accordion-item">
+            <img src="assets\1.jpg" alt="No-face" />
+            <div class="character-name">No-face</div>
+          </div>
+
+          <div class="accordion-item">
+            <img src="assets\5.png" alt="Howl" />
+            <div class="character-name">Howl</div>
+          </div>
+
+          <div class="accordion-item">
+            <img src="assets\3.png" alt="Ponyo" />
+            <div class="character-name">Ponyo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const items = document.querySelectorAll(
+        ".image-accordion .accordion-item",
+      );
+      items.forEach((item) => {
+        item.addEventListener("click", () => {
+          items.forEach((i) => i.classList.remove("active"));
+          item.classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>
+<!-- Some icon styles and the final creative accordion section were enhanced using AI. -->
